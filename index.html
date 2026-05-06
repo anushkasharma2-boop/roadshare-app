@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoadShare</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="RoadShare navigation">
+        <div class="brand">
+          <span class="brand-mark">R</span>
+          <div>
+            <strong>RoadShare</strong>
+            <span>Earn from empty seats</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <a href="#search" class="nav-item active" data-view-link="search">
+            <span data-icon="search"></span>
+            Find rides
+          </a>
+          <a href="#offer" class="nav-item" data-view-link="offer">
+            <span data-icon="plus-circle"></span>
+            Offer ride
+          </a>
+          <a href="#dashboard" class="nav-item" data-view-link="dashboard">
+            <span data-icon="layout-dashboard"></span>
+            Dashboard
+          </a>
+        </nav>
+
+        <div class="side-panel">
+          <p class="eyebrow">Today</p>
+          <strong id="sidebarEarnings">Rs. 0 earned</strong>
+          <span id="sidebarSeats">0 seats shared</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Community carpool marketplace</p>
+            <h1>Share rides going your way</h1>
+          </div>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">
+            <span data-icon="moon"></span>
+          </button>
+        </header>
+
+        <section class="hero">
+          <div class="hero-copy">
+            <h2>Fill empty seats, split trip costs, and make daily travel cheaper.</h2>
+            <p>
+              Match with people travelling in the same direction, reserve verified seats, and
+              track what each ride earns.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-switch-view="search">
+                <span data-icon="map-pin"></span>
+                Find a seat
+              </button>
+              <button class="secondary-button" type="button" data-switch-view="offer">
+                <span data-icon="car"></span>
+                Share my vehicle
+              </button>
+            </div>
+          </div>
+          <div class="route-board" aria-label="Live matching preview">
+            <div class="route-line">
+              <span></span>
+              <i></i>
+              <span></span>
+            </div>
+            <div>
+              <p>Koramangala</p>
+              <strong>08:30</strong>
+            </div>
+            <div>
+              <p>Electronic City</p>
+              <strong>3 matches</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="view active" id="searchView" aria-labelledby="search-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Find a ride</p>
+              <h2 id="search-title">Available seats nearby</h2>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Trip type">
+              <button class="segment active" type="button" data-trip-type="daily">Daily</button>
+              <button class="segment" type="button" data-trip-type="one-time">One-time</button>
+            </div>
+          </div>
+
+          <form class="search-panel" id="searchForm">
+            <label>
+              Pickup
+              <input id="pickupInput" type="text" placeholder="e.g. Koramangala" autocomplete="off" />
+            </label>
+            <label>
+              Destination
+              <input id="destinationInput" type="text" placeholder="e.g. Electronic City" autocomplete="off" />
+            </label>
+            <label>
+              Time
+              <input id="timeInput" type="time" value="08:30" />
+            </label>
+            <button class="primary-button" type="submit">
+              <span data-icon="search"></span>
+              Match rides
+            </button>
+          </form>
+
+          <div class="results-grid" id="rideResults" aria-live="polite"></div>
+        </section>
+
+        <section class="view" id="offerView" aria-labelledby="offer-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Offer a ride</p>
+              <h2 id="offer-title">List empty seats</h2>
+            </div>
+            <span class="trust-pill"><span data-icon="shield-check"></span> ID verified drivers earn more</span>
+          </div>
+
+          <form class="offer-layout" id="offerForm">
+            <div class="form-grid">
+              <label>
+                Driver name
+                <input id="driverName" type="text" required placeholder="Your name" />
+              </label>
+              <label>
+                Vehicle
+                <input id="vehicleName" type="text" required placeholder="Honda City, Ola S1, etc." />
+              </label>
+              <label>
+                From
+                <input id="offerFrom" type="text" required placeholder="Starting point" />
+              </label>
+              <label>
+                To
+                <input id="offerTo" type="text" required placeholder="Destination" />
+              </label>
+              <label>
+                Start time
+                <input id="offerTime" type="time" required value="09:00" />
+              </label>
+              <label>
+                Seats
+                <input id="offerSeats" type="number" min="1" max="6" required value="2" />
+              </label>
+              <label>
+                Price per seat
+                <input id="offerPrice" type="number" min="20" step="10" required value="120" />
+              </label>
+              <label>
+                Direction tag
+                <select id="offerDirection">
+                  <option>Southbound</option>
+                  <option>Northbound</option>
+                  <option>Eastbound</option>
+                  <option>Westbound</option>
+                  <option>Airport route</option>
+                </select>
+              </label>
+            </div>
+            <div class="earning-card">
+              <p class="eyebrow">Potential earning</p>
+              <strong id="earningPreview">Rs. 240</strong>
+              <span>per trip when all seats are booked</span>
+              <button class="primary-button wide" type="submit">
+                <span data-icon="send"></span>
+                Publish ride
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="view" id="dashboardView" aria-labelledby="dashboard-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2 id="dashboard-title">Trips and earnings</h2>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <span data-icon="wallet"></span>
+              <p>Total earnings</p>
+              <strong id="totalEarnings">Rs. 0</strong>
+            </div>
+            <div class="stat">
+              <span data-icon="users"></span>
+              <p>Seats booked</p>
+              <strong id="totalSeats">0</strong>
+            </div>
+            <div class="stat">
+              <span data-icon="leaf"></span>
+              <p>CO2 saved</p>
+              <strong id="co2Saved">0 kg</strong>
+            </div>
+          </div>
+
+          <div class="booking-list" id="bookingList"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
